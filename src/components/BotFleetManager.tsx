@@ -31,15 +31,15 @@ export const BotFleetManager: React.FC<BotFleetManagerProps> = ({
   const t = TRANSLATIONS[language];
 
   return (
-    <div className="flex flex-col h-full p-4 md:p-5 space-y-4 overflow-y-auto">
+    <div className="flex flex-col h-full p-4 md:p-5 space-y-4 overflow-y-auto bg-theme-surface transition-colors duration-200">
       {/* Top Banner */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-base md:text-lg font-bold text-neutral-100 flex items-center gap-2">
+          <h2 className="text-base md:text-lg font-bold text-theme-primary flex items-center gap-2">
             <Layers className="w-4 h-4 text-emerald-400" />
             {t.yourBotFleet}
           </h2>
-          <p className="text-[11px] text-neutral-400 mt-0.5">
+          <p className="text-[11px] text-theme-muted mt-0.5">
             {t.botFleetSubtitle}
           </p>
         </div>
@@ -64,8 +64,8 @@ export const BotFleetManager: React.FC<BotFleetManagerProps> = ({
               key={bot.id}
               className={`p-4 rounded-2xl border transition-all relative overflow-hidden flex flex-col justify-between ${
                 isSelected
-                  ? 'border-neutral-700 bg-neutral-900 shadow-xl'
-                  : 'border-neutral-800/80 bg-neutral-900/40 hover:border-neutral-700/80 hover:bg-neutral-900/60'
+                  ? 'border-emerald-500 bg-theme-elevated shadow-theme ring-1 ring-emerald-500/30'
+                  : 'border-theme bg-theme-surface hover:border-theme-hover hover:bg-theme-elevated/60'
               }`}
             >
               {/* Active Badge */}
@@ -96,49 +96,49 @@ export const BotFleetManager: React.FC<BotFleetManagerProps> = ({
                     <div className="flex items-center gap-1.5">
                       <h3
                         onClick={() => onSelectBot(bot)}
-                        className="text-sm font-semibold text-neutral-100 hover:text-emerald-400 cursor-pointer truncate"
+                        className="text-sm font-semibold text-theme-primary hover:text-emerald-400 cursor-pointer truncate"
                       >
                         {bot.name}
                       </h3>
-                      <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-neutral-800 text-neutral-400 font-mono">
+                      <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-theme-input text-theme-muted font-mono border border-theme">
                         {bot.type}
                       </span>
                     </div>
-                    <p className="text-[11px] text-neutral-400 truncate mt-0.5">
+                    <p className="text-[11px] text-theme-secondary truncate mt-0.5">
                       {bot.tagline}
                     </p>
-                    <p className="text-[10px] text-neutral-500 mt-1 italic line-clamp-1">
+                    <p className="text-[10px] text-theme-muted mt-1 italic line-clamp-1">
                       "{bot.personality}"
                     </p>
                   </div>
                 </div>
 
                 {/* Badges / Triggers & Tools */}
-                <div className="flex flex-wrap items-center gap-1.5 mt-3 pt-2.5 border-t border-neutral-800/60">
-                  <div className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-neutral-950 text-[10px] text-neutral-300 font-mono border border-neutral-800/60">
+                <div className="flex flex-wrap items-center gap-1.5 mt-3 pt-2.5 border-t border-theme">
+                  <div className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-theme-input text-[10px] text-theme-primary font-mono border border-theme">
                     <Clock className="w-3 h-3 text-cyan-400" />
                     <span>{bot.triggerDetail || bot.trigger}</span>
                   </div>
 
-                  <div className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-neutral-950 text-[10px] text-neutral-400 border border-neutral-800/60">
+                  <div className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-theme-input text-[10px] text-theme-secondary border border-theme">
                     <Cpu className="w-3 h-3 text-amber-400" />
                     <span>{bot.model.replace('-claude', '').replace('-gpt', '')}</span>
                   </div>
 
-                  <div className="ml-auto text-[10px] text-neutral-500 font-mono">
+                  <div className="ml-auto text-[10px] text-theme-muted font-mono">
                     {bot.taskCount || 0} {t.runs}
                   </div>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-neutral-800/60">
+              <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-theme">
                 <button
                   onClick={() => onSelectBot(bot)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
                     isSelected
-                      ? 'bg-neutral-800 text-neutral-200'
-                      : 'text-neutral-400 hover:text-white hover:bg-neutral-800/60'
+                      ? 'bg-theme-input text-theme-primary border border-theme'
+                      : 'text-theme-secondary hover:text-theme-primary hover:bg-theme-elevated'
                   }`}
                 >
                   {isSelected ? t.chatting : t.makeActive}
@@ -148,7 +148,7 @@ export const BotFleetManager: React.FC<BotFleetManagerProps> = ({
                   <button
                     onClick={() => onToggleBotStatus(bot.id)}
                     title={bot.status === 'active' ? t.pause : t.activate}
-                    className="p-1.5 text-neutral-400 hover:text-white rounded-lg hover:bg-neutral-800 transition-colors"
+                    className="p-1.5 text-theme-secondary hover:text-theme-primary rounded-lg hover:bg-theme-input border border-theme transition-colors"
                   >
                     {bot.status === 'active' || bot.status === 'running' ? (
                       <Pause className="w-3.5 h-3.5" />
@@ -159,7 +159,7 @@ export const BotFleetManager: React.FC<BotFleetManagerProps> = ({
 
                   <button
                     onClick={() => onTriggerBotRun(bot.id)}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition-colors"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-neutral-950 text-xs font-semibold transition-colors shadow-sm"
                   >
                     <Play className="w-3 h-3 fill-current" />
                     <span>{t.runNow}</span>

@@ -252,15 +252,9 @@ export function App() {
   const pendingDiffTask = tasks.find((t) => t.status === 'needs-approval');
 
   return (
-    <div className={`relative w-screen h-screen flex flex-col overflow-hidden font-sans select-none transition-colors duration-300 ${
-      theme === 'light' 
-        ? 'bg-slate-50 text-slate-900' 
-        : theme === 'neon-green' 
-        ? 'bg-black text-emerald-100' 
-        : 'bg-neutral-950 text-neutral-100'
-    }`}>
+    <div className="relative w-screen h-screen flex flex-col overflow-hidden font-sans select-none bg-theme-app text-theme-primary transition-colors duration-200">
       
-      {/* 1. Ambient Floating Dynamic Island (Top) */}
+      {/* 1. Ambient Floating Dynamic Island (Draggable anywhere) */}
       <FloatingIsland
         activeBot={activeBot}
         allBots={bots}
@@ -290,16 +284,16 @@ export function App() {
               size="lg"
               smoothMode={smoothMode}
             />
-            <h1 className="text-xl font-bold tracking-tight text-neutral-100">
+            <h1 className="text-xl font-bold tracking-tight text-theme-primary">
               {t.runningSilently}
             </h1>
-            <p className="text-xs text-neutral-400 leading-relaxed">
+            <p className="text-xs text-theme-muted leading-relaxed">
               {t.monitoringBackground}
             </p>
             <div className="pt-2">
               <button
                 onClick={() => setIsCenterExpanded(true)}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs font-semibold text-neutral-100 border border-neutral-700/80 transition-all shadow-xl hover:scale-105"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-theme-surface hover:bg-theme-elevated text-xs font-semibold text-theme-primary border border-theme transition-all shadow-theme hover:scale-105"
               >
                 <Maximize2 className="w-3.5 h-3.5 text-emerald-400" />
                 <span>{t.openCommandCenter}</span>
@@ -312,10 +306,10 @@ export function App() {
       {/* 3. Compact Command Center Modal */}
       {isCenterExpanded && (
         <div className="flex-1 flex pt-14 p-3 md:p-5 overflow-hidden">
-          <div className="w-full max-w-4xl mx-auto flex bg-neutral-900/90 backdrop-blur-2xl border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden shadow-black/80">
+          <div className="w-full max-w-4xl mx-auto flex bg-theme-surface border border-theme rounded-3xl shadow-theme overflow-hidden transition-colors duration-200">
             
             {/* Left Sidebar Navigation */}
-            <div className="w-56 border-r rtl:border-r-0 rtl:border-l border-neutral-800/80 bg-neutral-950/60 p-3.5 flex flex-col justify-between shrink-0">
+            <div className="w-56 border-r rtl:border-r-0 rtl:border-l border-theme bg-theme-elevated/70 p-3.5 flex flex-col justify-between shrink-0">
               <div className="space-y-3.5">
                 {/* Brand / Logo */}
                 <div className="flex items-center gap-2.5 px-1 py-0.5">
@@ -327,7 +321,7 @@ export function App() {
                     smoothMode={smoothMode}
                   />
                   <div>
-                    <h1 className="text-xs font-bold tracking-tight text-neutral-100">
+                    <h1 className="text-xs font-bold tracking-tight text-theme-primary">
                       {t.appName}
                     </h1>
                     <span className="text-[9px] text-emerald-400 font-mono">
@@ -342,8 +336,8 @@ export function App() {
                     onClick={() => setActiveTab('chat')}
                     className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                       activeTab === 'chat'
-                        ? 'bg-neutral-800 text-white shadow-sm'
-                        : 'text-neutral-400 hover:bg-neutral-900 hover:text-neutral-200'
+                        ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 shadow-sm font-semibold'
+                        : 'text-theme-secondary hover:bg-theme-surface hover:text-theme-primary'
                     }`}
                   >
                     <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
@@ -354,15 +348,15 @@ export function App() {
                     onClick={() => setActiveTab('fleet')}
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                       activeTab === 'fleet'
-                        ? 'bg-neutral-800 text-white shadow-sm'
-                        : 'text-neutral-400 hover:bg-neutral-900 hover:text-neutral-200'
+                        ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 shadow-sm font-semibold'
+                        : 'text-theme-secondary hover:bg-theme-surface hover:text-theme-primary'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <Layers className="w-3.5 h-3.5 text-cyan-400" />
                       <span>{t.botFleet}</span>
                     </div>
-                    <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-neutral-900 text-neutral-400 font-mono">
+                    <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-theme-input text-theme-muted font-mono border border-theme">
                       {bots.length}
                     </span>
                   </button>
@@ -371,8 +365,8 @@ export function App() {
                     onClick={() => setActiveTab('tasks')}
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                       activeTab === 'tasks'
-                        ? 'bg-neutral-800 text-white shadow-sm'
-                        : 'text-neutral-400 hover:bg-neutral-900 hover:text-neutral-200'
+                        ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 shadow-sm font-semibold'
+                        : 'text-theme-secondary hover:bg-theme-surface hover:text-theme-primary'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -389,7 +383,7 @@ export function App() {
                 <div className="pt-1">
                   <button
                     onClick={() => setIsCreateModalOpen(true)}
-                    className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-neutral-800/80 hover:bg-neutral-700/80 border border-neutral-700/60 text-xs font-semibold text-neutral-200 transition-all hover:scale-102"
+                    className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-theme-surface hover:bg-theme-input border border-theme text-xs font-semibold text-theme-primary transition-all hover:scale-102"
                   >
                     <Plus className="w-3.5 h-3.5 text-emerald-400" />
                     <span className="truncate">{t.createSpecialist}</span>
@@ -398,10 +392,10 @@ export function App() {
               </div>
 
               {/* Bottom Actions */}
-              <div className="space-y-1.5 pt-3 border-t border-neutral-800/80">
+              <div className="space-y-1.5 pt-3 border-t border-theme">
                 <button
                   onClick={() => setIsSettingsOpen(true)}
-                  className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-neutral-400 hover:text-neutral-100 hover:bg-neutral-900 transition-colors"
+                  className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-theme-secondary hover:text-theme-primary hover:bg-theme-surface transition-colors"
                 >
                   <Settings className="w-3.5 h-3.5 text-emerald-400" />
                   <span className="truncate">{t.settingsAndKeys}</span>
@@ -409,7 +403,7 @@ export function App() {
 
                 <button
                   onClick={() => setIsCenterExpanded(false)}
-                  className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[11px] text-neutral-500 hover:text-neutral-300 transition-colors"
+                  className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[11px] text-theme-muted hover:text-theme-primary transition-colors"
                 >
                   <Minimize2 className="w-3.5 h-3.5" />
                   <span className="truncate">{t.minimizeToPill}</span>
@@ -418,7 +412,7 @@ export function App() {
             </div>
 
             {/* Right Main Content Area */}
-            <div className="flex-1 flex flex-col overflow-hidden bg-neutral-950">
+            <div className="flex-1 flex flex-col overflow-hidden bg-theme-surface">
               {activeTab === 'chat' && (
                 <ChatConsole
                   bot={activeBot}

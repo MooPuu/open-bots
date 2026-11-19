@@ -8,11 +8,16 @@ export type BotTrigger = 'hotkey' | 'schedule' | 'folder-watcher' | 'clipboard' 
 
 export type ModelProvider = 
   | 'local-ollama'
+  | 'deepseek'
   | 'anthropic-claude'
   | 'openai-gpt'
   | 'xai-grok'
   | 'google-gemini'
-  | 'openrouter-free';
+  | 'groq-lpu'
+  | 'openrouter'
+  | 'mistral-ai'
+  | 'perplexity'
+  | 'custom-endpoint';
 
 export interface BotTool {
   id: string;
