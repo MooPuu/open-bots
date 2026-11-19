@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import type { Bot, BotType, FaceStyle, ModelProvider, BotTrigger } from '../types';
+import type { Language } from '../i18n/translations';
+import { TRANSLATIONS } from '../i18n/translations';
 import { GrokBotFace } from './GrokBotFace';
 import { X, Sparkles, Check, ChevronRight, ChevronLeft, Bot as BotIcon, Clock, FolderGit2, Wrench } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -8,6 +10,8 @@ interface CreateBotModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSaveBot: (bot: Bot) => void;
+  language?: Language;
+  smoothMode?: boolean;
 }
 
 const COLOR_PRESETS = [
@@ -23,7 +27,10 @@ export const CreateBotModal: React.FC<CreateBotModalProps> = ({
   isOpen,
   onClose,
   onSaveBot,
+  language = 'en',
+  smoothMode = true,
 }) => {
+  const t = TRANSLATIONS[language];
   const [step, setStep] = useState(1);
 
   // Form State
@@ -79,93 +86,88 @@ export const CreateBotModal: React.FC<CreateBotModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-neutral-900 border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
+      <div className="relative w-full max-w-2xl bg-neutral-900 border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+        
         {/* Top Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-800 bg-neutral-950/60">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-neutral-800 bg-neutral-950/60">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-              <BotIcon className="w-5 h-5" />
+              <BotIcon className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-neutral-100">
-                Create a Custom Bot
+              <h2 className="text-sm md:text-base font-semibold text-neutral-100">
+                {t.createCustomBot}
               </h2>
-              <p className="text-xs text-neutral-400">
-                Step {step} of 4 • {step === 1 ? 'Appearance & Face' : step === 2 ? 'Bot Archetype' : step === 3 ? 'Triggers & Schedule' : 'Brain & Tools'}
+              <p className="text-[11px] text-neutral-400">
+                {t.stepOf} {step} / 4 • {step === 1 ? t.step1Title : step === 2 ? t.step2Title : step === 3 ? t.step3Title : t.step4Title}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-neutral-400 hover:text-neutral-100 rounded-xl hover:bg-neutral-800 transition-colors"
+            className="p-1.5 text-neutral-400 hover:text-neutral-100 rounded-xl hover:bg-neutral-800 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Wizard Steps Content */}
-        <div className="p-6 overflow-y-auto space-y-6 flex-1">
+        <div className="p-5 overflow-y-auto space-y-5 flex-1">
           {/* STEP 1: Appearance & Animated Face */}
           {step === 1 && (
-            <div className="space-y-6">
+            <div className="space-y-4">
               {/* Live Face Preview */}
-              <div className="flex flex-col items-center justify-center p-6 bg-neutral-950 rounded-2xl border border-neutral-800/80">
+              <div className="flex flex-col items-center justify-center p-4 bg-neutral-950 rounded-2xl border border-neutral-800/80">
                 <GrokBotFace
                   state="idle"
                   style={faceStyle}
                   accentColor={accentColor}
                   size="lg"
                   interactive={true}
+                  smoothMode={smoothMode}
                 />
-                <span className="text-xs text-neutral-400 mt-3 font-mono">
-                  Live Interactive Face Preview (Move mouse to gaze)
+                <span className="text-[11px] text-neutral-400 mt-2 font-mono text-center">
+                  {t.livePreviewHint}
                 </span>
-              </div>
-
-              {/* Face Style Selector */}
-              <div>
-                <label className="text-xs font-semibold text-neutral-300 block mb-2">
-                  Face Style & Expressions
-                </label>
-                <div className="grid grid-cols-3 gap-2.5">
-                  {(
-                    [
-                      { id: 'grok-neon', label: 'Grok Cyber Neon' },
-                      { id: 'cyber-amber', label: 'Retro Amber CRT' },
-                      { id: 'oled-minimal', label: 'OLED Minimalist' },
-                      { id: 'kawaii-bot', label: 'Kawaii Companion' },
-                      { id: 'matrix-green', label: 'Matrix Terminal' },
-                    ] as const
-                  ).map((s) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => setFaceStyle(s.id)}
-                      className={`px-3 py-2.5 rounded-xl border text-xs text-left transition-all ${
-                        faceStyle === s.id
-                          ? 'border-emerald-500 bg-emerald-500/10 text-white font-medium'
-                          : 'border-neutral-800 bg-neutral-950/50 text-neutral-400 hover:border-neutral-700'
-                      }`}
-                    >
-                      {s.label}
-                    </button>
-                  ))}
-                </div>
               </div>
 
               {/* Accent Color Picker */}
               <div>
-                <label className="text-xs font-semibold text-neutral-300 block mb-2">
-                  Cyber Accent Color
+                <label className="text-xs font-semibold text-neutral-300 block mb-1.5">
+                  {t.faceStyle}
                 </label>
-                <div className="flex items-center gap-3">
+                <div className="grid grid-cols-3 gap-2 mb-3">
+                  {[
+                    { id: 'grok-neon', label: 'OpenBots Assistant' },
+                    { id: 'cyber-amber', label: 'Focused Slits' },
+                    { id: 'oled-minimal', label: 'Curious Glance' },
+                  ].map((fs) => (
+                    <button
+                      key={fs.id}
+                      type="button"
+                      onClick={() => setFaceStyle(fs.id as FaceStyle)}
+                      className={`px-2.5 py-1.5 rounded-xl border text-[11px] text-center transition-all ${
+                        faceStyle === fs.id
+                          ? 'border-emerald-500 bg-emerald-500/10 text-white font-medium'
+                          : 'border-neutral-800 bg-neutral-950 text-neutral-400 hover:border-neutral-700'
+                      }`}
+                    >
+                      {fs.label}
+                    </button>
+                  ))}
+                </div>
+
+                <label className="text-xs font-semibold text-neutral-300 block mb-1.5">
+                  {t.cyberAccentColor}
+                </label>
+                <div className="flex items-center gap-2.5">
                   {COLOR_PRESETS.map((col) => (
                     <button
                       key={col.hex}
                       type="button"
                       onClick={() => setAccentColor(col.hex)}
-                      className={`w-8 h-8 rounded-full border-2 transition-transform ${
+                      className={`w-7 h-7 rounded-full border-2 transition-transform ${
                         accentColor === col.hex ? 'scale-125 border-white shadow-lg' : 'border-transparent hover:scale-110'
                       }`}
                       style={{ backgroundColor: col.hex }}
@@ -176,29 +178,29 @@ export const CreateBotModal: React.FC<CreateBotModalProps> = ({
               </div>
 
               {/* Name & Tagline */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-neutral-300 block mb-1.5">
-                    Bot Name
+                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
+                    {t.botName}
                   </label>
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Price Watcher, Code Reviewer"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-neutral-100 text-xs focus:outline-none focus:border-emerald-500 transition-colors"
+                    placeholder={language === 'ar' ? 'مثال: باحث الصفقات، فاحص الكود' : 'e.g. Price Watcher, Code Reviewer'}
+                    className="w-full px-3 py-2 rounded-xl bg-neutral-950 border border-neutral-800 text-neutral-100 text-xs focus:outline-none focus:border-emerald-500 transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-neutral-300 block mb-1.5">
-                    Purpose / Tagline
+                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
+                    {t.purposeTagline}
                   </label>
                   <input
                     type="text"
                     value={tagline}
                     onChange={(e) => setTagline(e.target.value)}
-                    placeholder="e.g. Scrapes target URLs every 30m"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-neutral-100 text-xs focus:outline-none focus:border-emerald-500 transition-colors"
+                    placeholder={language === 'ar' ? 'الوظيفة المحددة للبوت' : 'e.g. Scrapes target URLs every 30m'}
+                    className="w-full px-3 py-2 rounded-xl bg-neutral-950 border border-neutral-800 text-neutral-100 text-xs focus:outline-none focus:border-emerald-500 transition-colors"
                   />
                 </div>
               </div>
@@ -207,72 +209,72 @@ export const CreateBotModal: React.FC<CreateBotModalProps> = ({
 
           {/* STEP 2: Bot Archetype */}
           {step === 2 && (
-            <div className="space-y-4">
+            <div className="space-y-3">
               <label className="text-xs font-semibold text-neutral-300 block">
-                Choose How This Bot Operates
+                {t.chooseArchetype}
               </label>
 
-              <div className="grid grid-cols-1 gap-3">
+              <div className="grid grid-cols-1 gap-2.5">
                 {/* 1. General Bot */}
                 <div
                   onClick={() => setBotType('general')}
-                  className={`p-4 rounded-2xl border cursor-pointer transition-all ${
+                  className={`p-3.5 rounded-2xl border cursor-pointer transition-all ${
                     botType === 'general'
                       ? 'border-emerald-500 bg-emerald-500/10 text-white'
                       : 'border-neutral-800 bg-neutral-950 hover:border-neutral-700'
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-semibold flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-emerald-400" />
-                      General Ambient Companion
+                  <div className="flex items-center justify-between mb-0.5">
+                    <span className="text-xs font-semibold flex items-center gap-2">
+                      <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                      {t.generalCompanion}
                     </span>
-                    {botType === 'general' && <Check className="w-4 h-4 text-emerald-400" />}
+                    {botType === 'general' && <Check className="w-3.5 h-3.5 text-emerald-400" />}
                   </div>
-                  <p className="text-xs text-neutral-400">
-                    Always available via hotkey (Alt+Space). Screen-aware, clipboard-aware, answers any prompt, and coordinates other bots.
+                  <p className="text-[11px] text-neutral-400">
+                    {t.generalCompanionDesc}
                   </p>
                 </div>
 
                 {/* 2. Single-Task Bot */}
                 <div
                   onClick={() => setBotType('single-task')}
-                  className={`p-4 rounded-2xl border cursor-pointer transition-all ${
+                  className={`p-3.5 rounded-2xl border cursor-pointer transition-all ${
                     botType === 'single-task'
                       ? 'border-emerald-500 bg-emerald-500/10 text-white'
                       : 'border-neutral-800 bg-neutral-950 hover:border-neutral-700'
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-semibold flex items-center gap-2">
-                      <Wrench className="w-4 h-4 text-amber-400" />
-                      Single-Task Specialist
+                  <div className="flex items-center justify-between mb-0.5">
+                    <span className="text-xs font-semibold flex items-center gap-2">
+                      <Wrench className="w-3.5 h-3.5 text-amber-400" />
+                      {t.singleTaskSpecialist}
                     </span>
-                    {botType === 'single-task' && <Check className="w-4 h-4 text-emerald-400" />}
+                    {botType === 'single-task' && <Check className="w-3.5 h-3.5 text-emerald-400" />}
                   </div>
-                  <p className="text-xs text-neutral-400">
-                    Dedicated to one specific job (e.g. organizing Downloads, monitoring a stock price, renaming invoices, reviewing git commits).
+                  <p className="text-[11px] text-neutral-400">
+                    {t.singleTaskDesc}
                   </p>
                 </div>
 
                 {/* 3. Multi-Task Pipeline */}
                 <div
                   onClick={() => setBotType('multi-task')}
-                  className={`p-4 rounded-2xl border cursor-pointer transition-all ${
+                  className={`p-3.5 rounded-2xl border cursor-pointer transition-all ${
                     botType === 'multi-task'
                       ? 'border-emerald-500 bg-emerald-500/10 text-white'
                       : 'border-neutral-800 bg-neutral-950 hover:border-neutral-700'
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-semibold flex items-center gap-2">
-                      <FolderGit2 className="w-4 h-4 text-cyan-400" />
-                      Multi-Task Workflow Conductor
+                  <div className="flex items-center justify-between mb-0.5">
+                    <span className="text-xs font-semibold flex items-center gap-2">
+                      <FolderGit2 className="w-3.5 h-3.5 text-cyan-400" />
+                      {t.multiTaskWorkflow}
                     </span>
-                    {botType === 'multi-task' && <Check className="w-4 h-4 text-emerald-400" />}
+                    {botType === 'multi-task' && <Check className="w-3.5 h-3.5 text-emerald-400" />}
                   </div>
-                  <p className="text-xs text-neutral-400">
-                    Chains multiple automated steps in sequence (e.g. 1. Scrape articles -&gt; 2. Summarize key points -&gt; 3. Generate image -&gt; 4. Email/Save digest).
+                  <p className="text-[11px] text-neutral-400">
+                    {t.multiTaskDesc}
                   </p>
                 </div>
               </div>
@@ -281,24 +283,24 @@ export const CreateBotModal: React.FC<CreateBotModalProps> = ({
 
           {/* STEP 3: Triggers & Schedule */}
           {step === 3 && (
-            <div className="space-y-5">
+            <div className="space-y-4">
               <label className="text-xs font-semibold text-neutral-300 block">
-                When Should This Bot Wake Up and Run?
+                {t.whenWakeUp}
               </label>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5">
                 {[
-                  { id: 'schedule', title: 'Recurring Schedule', icon: Clock, desc: 'Every 15m, 1h, or daily at 8 AM' },
-                  { id: 'folder-watcher', title: 'Folder Watcher', icon: FolderGit2, desc: 'Triggers when a file is added/changed' },
-                  { id: 'hotkey', title: 'Global Hotkey Only', icon: BotIcon, desc: 'Wakes up only when you invoke it' },
-                  { id: 'clipboard', title: 'Clipboard Trigger', icon: Sparkles, desc: 'Triggers when specific text/links are copied' },
+                  { id: 'schedule', title: t.recurringSchedule, icon: Clock, desc: t.recurringScheduleDesc },
+                  { id: 'folder-watcher', title: t.folderWatcher, icon: FolderGit2, desc: t.folderWatcherDesc },
+                  { id: 'hotkey', title: t.globalHotkeyOnly, icon: BotIcon, desc: t.globalHotkeyDesc },
+                  { id: 'clipboard', title: t.clipboardTrigger, icon: Sparkles, desc: t.clipboardTriggerDesc },
                 ].map((trig) => {
                   const Icon = trig.icon;
                   return (
                     <div
                       key={trig.id}
                       onClick={() => setTrigger(trig.id as BotTrigger)}
-                      className={`p-4 rounded-2xl border cursor-pointer transition-all ${
+                      className={`p-3 rounded-2xl border cursor-pointer transition-all ${
                         trigger === trig.id
                           ? 'border-emerald-500 bg-emerald-500/10 text-white'
                           : 'border-neutral-800 bg-neutral-950 hover:border-neutral-700'
@@ -306,27 +308,27 @@ export const CreateBotModal: React.FC<CreateBotModalProps> = ({
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className="text-xs font-semibold flex items-center gap-1.5">
-                          <Icon className="w-3.5 h-3.5 text-emerald-400" />
+                          <Icon className="w-3 h-3 text-emerald-400" />
                           {trig.title}
                         </span>
-                        {trigger === trig.id && <Check className="w-3.5 h-3.5 text-emerald-400" />}
+                        {trigger === trig.id && <Check className="w-3 h-3 text-emerald-400" />}
                       </div>
-                      <p className="text-[11px] text-neutral-400">{trig.desc}</p>
+                      <p className="text-[10px] text-neutral-400">{trig.desc}</p>
                     </div>
                   );
                 })}
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-neutral-300 block mb-1.5">
-                  Trigger Details / Path
+                <label className="text-xs font-semibold text-neutral-300 block mb-1">
+                  {t.triggerDetailsPath}
                 </label>
                 <input
                   type="text"
                   value={triggerDetail}
                   onChange={(e) => setTriggerDetail(e.target.value)}
                   placeholder="e.g. Every 30 mins, or C:/Users/Downloads"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-neutral-100 text-xs focus:outline-none focus:border-emerald-500 transition-colors"
+                  className="w-full px-3 py-2 rounded-xl bg-neutral-950 border border-neutral-800 text-neutral-100 text-xs focus:outline-none focus:border-emerald-500 transition-colors"
                 />
               </div>
             </div>
@@ -334,15 +336,14 @@ export const CreateBotModal: React.FC<CreateBotModalProps> = ({
 
           {/* STEP 4: Brain & Tools */}
           {step === 4 && (
-            <div className="space-y-6">
-              {/* Model Brain Selector */}
+            <div className="space-y-4">
               <div>
                 <label className="text-xs font-semibold text-neutral-300 block mb-2">
-                  Select AI Brain
+                  {t.selectAiBrain}
                 </label>
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 gap-2">
                   {[
-                    { id: 'local-ollama', name: 'Local Model (Ollama / Llama.cpp)', badge: '100% Free & Private' },
+                    { id: 'local-ollama', name: 'Local Model (Ollama / Llama.cpp)', badge: 'Free & Offline' },
                     { id: 'openrouter-free', name: 'OpenRouter Free Tier', badge: 'Cloud Free' },
                     { id: 'xai-grok', name: 'xAI Grok 2 / 3', badge: 'Live News & Edgy' },
                     { id: 'anthropic-claude', name: 'Claude 3.5 Sonnet', badge: 'Best Coding' },
@@ -353,7 +354,7 @@ export const CreateBotModal: React.FC<CreateBotModalProps> = ({
                       key={m.id}
                       type="button"
                       onClick={() => setModel(m.id as ModelProvider)}
-                      className={`p-3 rounded-2xl border text-left transition-all ${
+                      className={`p-2.5 rounded-xl border text-left transition-all ${
                         model === m.id
                           ? 'border-emerald-500 bg-emerald-500/10 text-white'
                           : 'border-neutral-800 bg-neutral-950 text-neutral-300 hover:border-neutral-700'
@@ -362,7 +363,7 @@ export const CreateBotModal: React.FC<CreateBotModalProps> = ({
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-medium">{m.name}</span>
                       </div>
-                      <span className="text-[10px] text-emerald-400 font-mono mt-1 block">
+                      <span className="text-[10px] text-emerald-400 font-mono mt-0.5 block">
                         {m.badge}
                       </span>
                     </button>
@@ -370,10 +371,9 @@ export const CreateBotModal: React.FC<CreateBotModalProps> = ({
                 </div>
               </div>
 
-              {/* Tools Toggles */}
               <div>
-                <label className="text-xs font-semibold text-neutral-300 block mb-2">
-                  Tool Permissions
+                <label className="text-xs font-semibold text-neutral-300 block mb-1.5">
+                  {t.toolPermissions}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   {[
@@ -391,7 +391,7 @@ export const CreateBotModal: React.FC<CreateBotModalProps> = ({
                       <div
                         key={tool}
                         onClick={() => toggleTool(tool)}
-                        className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer text-xs transition-colors ${
+                        className={`flex items-center justify-between p-2 rounded-xl border cursor-pointer text-[11px] transition-colors ${
                           isChecked
                             ? 'border-emerald-500/50 bg-emerald-500/10 text-neutral-100'
                             : 'border-neutral-800 bg-neutral-950/40 text-neutral-400 hover:border-neutral-700'
@@ -399,13 +399,13 @@ export const CreateBotModal: React.FC<CreateBotModalProps> = ({
                       >
                         <span>{tool}</span>
                         <div
-                          className={`w-4 h-4 rounded flex items-center justify-center border ${
+                          className={`w-3.5 h-3.5 rounded flex items-center justify-center border ${
                             isChecked
                               ? 'bg-emerald-500 border-emerald-500 text-neutral-950'
                               : 'border-neutral-700'
                           }`}
                         >
-                          {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
+                          {isChecked && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                         </div>
                       </div>
                     );
@@ -417,14 +417,14 @@ export const CreateBotModal: React.FC<CreateBotModalProps> = ({
         </div>
 
         {/* Footer Navigation */}
-        <div className="flex items-center justify-between px-6 py-4 bg-neutral-950/80 border-t border-neutral-800">
+        <div className="flex items-center justify-between px-5 py-3 bg-neutral-950/80 border-t border-neutral-800">
           {step > 1 ? (
             <button
               onClick={() => setStep(step - 1)}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
             >
-              <ChevronLeft className="w-4 h-4" />
-              Back
+              <ChevronLeft className="w-3.5 h-3.5" />
+              {t.back}
             </button>
           ) : (
             <div />
@@ -433,18 +433,18 @@ export const CreateBotModal: React.FC<CreateBotModalProps> = ({
           {step < 4 ? (
             <button
               onClick={() => setStep(step + 1)}
-              className="flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition-colors"
+              className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition-colors"
             >
-              Next Step
-              <ChevronRight className="w-4 h-4" />
+              {t.nextStep}
+              <ChevronRight className="w-3.5 h-3.5" />
             </button>
           ) : (
             <button
               onClick={handleCreate}
-              className="flex items-center gap-2 px-6 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-neutral-950 shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 active:scale-95"
+              className="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-neutral-950 shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 active:scale-95"
             >
-              <Sparkles className="w-4 h-4 stroke-[2.5]" />
-              Create & Deploy Bot
+              <Sparkles className="w-3.5 h-3.5 stroke-[2.5]" />
+              {t.createAndDeploy}
             </button>
           )}
         </div>

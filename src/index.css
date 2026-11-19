@@ -9,58 +9,92 @@
 
 /* Custom Scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(120, 120, 120, 0.25);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(120, 120, 120, 0.45);
 }
 
-/* Animated Glow and Cyber Pulses */
-@keyframes pulse-glow {
+/* Theme Classes */
+html.dark {
+  --bg-app: #09090b;
+  --bg-surface: #121216;
+  --bg-elevated: #18181f;
+  --border-subtle: #27272a;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+}
+
+html.light {
+  --bg-app: #f4f6f8;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+}
+
+html.neon-green {
+  --bg-app: #000000;
+  --bg-surface: #040d07;
+  --bg-elevated: #09170d;
+  --border-subtle: rgba(0, 255, 163, 0.35);
+  --text-primary: #f0fff4;
+  --text-secondary: #00ffa3cc;
+}
+
+/* Organic Bot Animations */
+@keyframes bot-breathe {
   0%, 100% {
-    filter: drop-shadow(0 0 8px currentColor);
-    opacity: 0.95;
+    transform: translateY(0px) scale(1);
   }
   50% {
-    filter: drop-shadow(0 0 18px currentColor);
-    opacity: 1;
+    transform: translateY(-2px) scale(1.008);
   }
 }
 
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
+@keyframes bot-glow-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px var(--bot-accent, #00FFA3));
   }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes scanline {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(100%);
+  50% {
+    filter: drop-shadow(0 0 16px var(--bot-accent, #00FFA3));
   }
 }
 
-.animate-pulse-glow {
-  animation: pulse-glow 2.5s ease-in-out infinite;
+@keyframes eye-saccade {
+  0%, 92%, 100% {
+    transform: translate(0, 0);
+  }
+  94% {
+    transform: translate(1px, -1px);
+  }
+  96% {
+    transform: translate(-1px, 0.5px);
+  }
 }
 
-.animate-spin-slow {
-  animation: spin-slow 8s linear infinite;
+.animate-bot-breathe {
+  animation: bot-breathe 4.2s ease-in-out infinite;
 }
 
-.animate-scanline {
-  animation: scanline 3s linear infinite;
+.animate-bot-glow {
+  animation: bot-glow-pulse 3s ease-in-out infinite;
+}
+
+.animate-eye-saccade {
+  animation: eye-saccade 5s ease-in-out infinite;
+}
+
+/* RTL Support utility */
+[dir="rtl"] {
+  text-align: right;
 }

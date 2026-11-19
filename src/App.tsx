@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { Bot, BackgroundTask, ChatMessage, BotFaceState } from './types';
+import type { Language, Theme } from './i18n/translations';
+import { TRANSLATIONS } from './i18n/translations';
 import { INITIAL_BOTS, INITIAL_TASKS, INITIAL_MESSAGES } from './data/initialBots';
 import { GrokBotFace } from './components/GrokBotFace';
 import { FloatingIsland } from './components/FloatingIsland';
@@ -20,6 +22,20 @@ import {
 } from 'lucide-react';
 
 export function App() {
+  // Persistence / Preferences
+  const [language, setLanguage] = useState<Language>(() => {
+    return (localStorage.getItem('openbots_lang') as Language) || 'en';
+  });
+  const [theme, setTheme] = useState<Theme>(() => {
+    return (localStorage.getItem('openbots_theme') as Theme) || 'dark';
+  });
+  const [smoothMode, setSmoothMode] = useState<boolean>(() => {
+    return localStorage.getItem('openbots_smooth') !== 'false';
+  });
+
+  const t = TRANSLATIONS[language];
+
+  // Core Data States
   const [bots, setBots] = useState<Bot[]>(INITIAL_BOTS);
   const [activeBot, setActiveBot] = useState<Bot>(INITIAL_BOTS[0]);
   const [tasks, setTasks] = useState<BackgroundTask[]>(INITIAL_TASKS);
@@ -34,6 +50,24 @@ export function App() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [selectedDiffTask, setSelectedDiffTask] = useState<BackgroundTask | null>(null);
 
+  // Sync Language & RTL to document
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    localStorage.setItem('openbots_lang', language);
+  }, [language]);
+
+  // Sync Theme to document root class
+  useEffect(() => {
+    document.documentElement.className = theme;
+    localStorage.setItem('openbots_theme', theme);
+  }, [theme]);
+
+  // Sync Smooth mode
+  useEffect(() => {
+    localStorage.setItem('openbots_smooth', String(smoothMode));
+  }, [smoothMode]);
+
   // Background task progress simulation
   useEffect(() => {
     const interval = setInterval(() => {
@@ -46,7 +80,7 @@ export function App() {
                 ...t,
                 progress: 100,
                 status: 'done',
-                outputSummary: 'Automated background cycle completed successfully.',
+                outputSummary: language === 'ar' ? 'اكتملت دورة العمل الخلفية بنجاح.' : 'Automated background cycle completed successfully.',
               };
             }
             return { ...t, progress: nextProgress };
@@ -57,7 +91,7 @@ export function App() {
     }, 2500);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [language]);
 
   // Global Hotkey simulation: Alt + Space toggles command center
   useEffect(() => {
@@ -78,7 +112,7 @@ export function App() {
       botId: activeBot.id,
       sender: 'user',
       text,
-      timestamp: 'Just now',
+      timestamp: language === 'ar' ? 'الآن' : 'Just now',
     };
 
     const currentThread = messages[activeBot.id] || [];
@@ -94,15 +128,24 @@ export function App() {
     setTimeout(() => {
       setFaceState('speaking');
 
-      let replyText = `I've received your request: "${text}". Processing background context now.`;
+      let replyText = language === 'ar' 
+        ? `استلمت طلبك: "${text}". جارٍ معالجة السياق في الخلفية.`
+        : `I've received your request: "${text}". Processing background context now.`;
+      
       let suggestedActions: string[] = [];
 
-      if (text.toLowerCase().includes('screen') || text.toLowerCase().includes('analyze')) {
-        replyText = `📸 Screen snapshot captured! I analyzed your active window. No security anomalies detected. Would you like me to extract code or text from it?`;
-        suggestedActions = ['Extract text via local OCR', 'Summarize code on screen'];
-      } else if (text.toLowerCase().includes('diff') || text.toLowerCase().includes('task')) {
-        replyText = `Janitor has 1 task waiting for approval to sort 4 files in your Downloads folder. Click "Review Diff" to proceed safely.`;
-        suggestedActions = ['Review file diff'];
+      if (text.toLowerCase().includes('screen') || text.toLowerCase().includes('شاشة')) {
+        replyText = language === 'ar'
+          ? `📸 تم التقاط الشاشة وتحليل النافذة النشطة! لم يتم رصد أي أخطاء. هل تريد استخراج النصوص أو الأكواد البرمجية؟`
+          : `📸 Screen snapshot captured! I analyzed your active window. No security anomalies detected. Would you like me to extract code or text from it?`;
+        suggestedActions = language === 'ar' 
+          ? ['استخراج النص عبر OCR محلي', 'تلخيص الأكواد الظاهرة'] 
+          : ['Extract text via local OCR', 'Summarize code on screen'];
+      } else if (text.toLowerCase().includes('diff') || text.toLowerCase().includes('تعديل') || text.toLowerCase().includes('موافقة')) {
+        replyText = language === 'ar'
+          ? `لديك مهمة واحدة في قائمة الانتظار للموافقة على تنظيم 4 ملفات في مجلد التنزيلات. انقر على "مراجعة التغييرات" للمتابعة بأمان.`
+          : `Janitor has 1 task waiting for approval to sort 4 files in your Downloads folder. Click "Review Diff" to proceed safely.`;
+        suggestedActions = [t.reviewDiff];
       }
 
       const botMsg: ChatMessage = {
@@ -110,7 +153,7 @@ export function App() {
         botId: activeBot.id,
         sender: 'bot',
         text: replyText,
-        timestamp: 'Just now',
+        timestamp: language === 'ar' ? 'الآن' : 'Just now',
         suggestedActions,
       };
 
@@ -123,7 +166,7 @@ export function App() {
       setTimeout(() => {
         setFaceState('idle');
       }, 2000);
-    }, 1200);
+    }, 1100);
   };
 
   // Screen snap trigger
@@ -131,7 +174,7 @@ export function App() {
     setFaceState('thinking');
     setTimeout(() => {
       setFaceState('success');
-      handleSendMessage('Analyze my current screen context.');
+      handleSendMessage(language === 'ar' ? 'افحص محتوى الشاشة الحالي.' : 'Analyze my current screen context.');
       setTimeout(() => setFaceState('idle'), 1800);
     }, 800);
   };
@@ -143,8 +186,8 @@ export function App() {
       setFaceState('listening');
       setTimeout(() => {
         setIsVoiceActive(false);
-        handleSendMessage('Summarize my morning schedule and check new files.');
-      }, 3500);
+        handleSendMessage(language === 'ar' ? 'لخص جدول مهام اليوم وافحص الملفات الجديدة.' : 'Summarize my morning schedule and check new files.');
+      }, 3200);
     } else {
       setIsVoiceActive(false);
       setFaceState('idle');
@@ -159,13 +202,15 @@ export function App() {
           ? {
               ...t,
               status: 'done',
-              outputSummary: 'Approved! 4 files organized into Documents/Receipts and Dev/Tools.',
+              outputSummary: language === 'ar' 
+                ? 'تمت الموافقة! نُقلت 4 ملفات إلى مجلد Documents/Receipts و Dev/Tools.'
+                : 'Approved! 4 files organized into Documents/Receipts and Dev/Tools.',
             }
           : t
       )
     );
     setFaceState('success');
-    setTimeout(() => setFaceState('idle'), 2500);
+    setTimeout(() => setFaceState('idle'), 2400);
   };
 
   const handleRejectDiff = (taskId: string) => {
@@ -175,7 +220,9 @@ export function App() {
           ? {
               ...t,
               status: 'failed',
-              outputSummary: 'Action rejected by user. No files were modified.',
+              outputSummary: language === 'ar'
+                ? 'تم رفض الإجراء. لم يتم تعديل أي ملف في جهازك.'
+                : 'Action rejected by user. No files were modified.',
             }
           : t
       )
@@ -191,11 +238,11 @@ export function App() {
       id: `task-${Date.now()}`,
       botId: targetBot.id,
       botName: targetBot.name,
-      title: `Manual execution: ${targetBot.name}`,
-      description: `Triggered background cycle for ${targetBot.tagline}`,
+      title: `${language === 'ar' ? 'تشغيل يدوي:' : 'Manual execution:'} ${targetBot.name}`,
+      description: `${language === 'ar' ? 'تنفيذ دورة خلفية مخصصة لـ' : 'Triggered background cycle for'} ${targetBot.tagline}`,
       progress: 10,
       status: 'running',
-      startedAt: 'Just now',
+      startedAt: language === 'ar' ? 'الآن' : 'Just now',
     };
 
     setTasks((prev) => [newTask, ...prev]);
@@ -205,9 +252,15 @@ export function App() {
   const pendingDiffTask = tasks.find((t) => t.status === 'needs-approval');
 
   return (
-    <div className="relative w-screen h-screen bg-neutral-950 text-neutral-100 flex flex-col overflow-hidden font-sans select-none">
+    <div className={`relative w-screen h-screen flex flex-col overflow-hidden font-sans select-none transition-colors duration-300 ${
+      theme === 'light' 
+        ? 'bg-slate-50 text-slate-900' 
+        : theme === 'neon-green' 
+        ? 'bg-black text-emerald-100' 
+        : 'bg-neutral-950 text-neutral-100'
+    }`}>
       
-      {/* 1. Ambient Floating Dynamic Island (Always present at the top) */}
+      {/* 1. Ambient Floating Dynamic Island (Top) */}
       <FloatingIsland
         activeBot={activeBot}
         allBots={bots}
@@ -222,59 +275,63 @@ export function App() {
         onTriggerScreenSnap={handleScreenSnap}
         onToggleVoice={handleToggleVoice}
         isVoiceActive={isVoiceActive}
+        language={language}
+        smoothMode={smoothMode}
       />
 
-      {/* 2. Main Background Desktop Workspace Preview (when minimized) */}
+      {/* 2. Minimized Desktop State */}
       {!isCenterExpanded && (
-        <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-neutral-900 via-neutral-950 to-neutral-950">
-          <div className="flex flex-col items-center max-w-md space-y-4">
+        <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
+          <div className="flex flex-col items-center max-w-sm space-y-3">
             <GrokBotFace
               state={faceState}
               style={activeBot.faceStyle}
               accentColor={activeBot.accentColor}
               size="lg"
+              smoothMode={smoothMode}
             />
-            <h1 className="text-2xl font-bold tracking-tight text-neutral-100">
-              Open Bots is Running Silently
+            <h1 className="text-xl font-bold tracking-tight text-neutral-100">
+              {t.runningSilently}
             </h1>
             <p className="text-xs text-neutral-400 leading-relaxed">
-              Your ambient copilot <span className="text-emerald-400 font-semibold">{activeBot.name}</span> and {bots.length - 1} specialist bots are monitoring background triggers.
+              {t.monitoringBackground}
             </p>
-            <div className="flex items-center gap-2 pt-2">
+            <div className="pt-2">
               <button
                 onClick={() => setIsCenterExpanded(true)}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-neutral-800 hover:bg-neutral-700 text-xs font-semibold text-neutral-100 border border-neutral-700/80 transition-all shadow-xl hover:scale-105"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs font-semibold text-neutral-100 border border-neutral-700/80 transition-all shadow-xl hover:scale-105"
               >
-                <Maximize2 className="w-4 h-4 text-emerald-400" />
-                Open Command Center (Alt + Space)
+                <Maximize2 className="w-3.5 h-3.5 text-emerald-400" />
+                <span>{t.openCommandCenter}</span>
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* 3. Expanded Command Center Modal / Window */}
+      {/* 3. Compact Command Center Modal */}
       {isCenterExpanded && (
-        <div className="flex-1 flex pt-18 p-4 md:p-6 overflow-hidden">
-          <div className="w-full max-w-5xl mx-auto flex bg-neutral-900/90 backdrop-blur-2xl border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden shadow-black/90">
+        <div className="flex-1 flex pt-14 p-3 md:p-5 overflow-hidden">
+          <div className="w-full max-w-4xl mx-auto flex bg-neutral-900/90 backdrop-blur-2xl border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden shadow-black/80">
             
             {/* Left Sidebar Navigation */}
-            <div className="w-64 border-r border-neutral-800/80 bg-neutral-950/60 p-4 flex flex-col justify-between shrink-0">
-              <div className="space-y-4">
+            <div className="w-56 border-r rtl:border-r-0 rtl:border-l border-neutral-800/80 bg-neutral-950/60 p-3.5 flex flex-col justify-between shrink-0">
+              <div className="space-y-3.5">
                 {/* Brand / Logo */}
-                <div className="flex items-center gap-3 px-2 py-1">
+                <div className="flex items-center gap-2.5 px-1 py-0.5">
                   <GrokBotFace
                     state="idle"
                     style={activeBot.faceStyle}
                     accentColor={activeBot.accentColor}
                     size="sm"
+                    smoothMode={smoothMode}
                   />
                   <div>
-                    <h1 className="text-sm font-bold tracking-tight text-neutral-100">
-                      Open Bots
+                    <h1 className="text-xs font-bold tracking-tight text-neutral-100">
+                      {t.appName}
                     </h1>
-                    <span className="text-[10px] text-emerald-400 font-mono">
-                      FOSS Ambient Suite
+                    <span className="text-[9px] text-emerald-400 font-mono">
+                      {t.appSubtitle}
                     </span>
                   </div>
                 </div>
@@ -283,44 +340,44 @@ export function App() {
                 <div className="space-y-1">
                   <button
                     onClick={() => setActiveTab('chat')}
-                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-medium transition-all ${
+                    className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                       activeTab === 'chat'
-                        ? 'bg-neutral-800 text-white shadow-md'
+                        ? 'bg-neutral-800 text-white shadow-sm'
                         : 'text-neutral-400 hover:bg-neutral-900 hover:text-neutral-200'
                     }`}
                   >
-                    <MessageSquare className="w-4 h-4 text-emerald-400" />
-                    <span>Active Bot Chat</span>
+                    <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="truncate">{t.activeChat}</span>
                   </button>
 
                   <button
                     onClick={() => setActiveTab('fleet')}
-                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-medium transition-all ${
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                       activeTab === 'fleet'
-                        ? 'bg-neutral-800 text-white shadow-md'
+                        ? 'bg-neutral-800 text-white shadow-sm'
                         : 'text-neutral-400 hover:bg-neutral-900 hover:text-neutral-200'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <Layers className="w-4 h-4 text-cyan-400" />
-                      <span>Bot Fleet</span>
+                    <div className="flex items-center gap-2.5">
+                      <Layers className="w-3.5 h-3.5 text-cyan-400" />
+                      <span>{t.botFleet}</span>
                     </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-neutral-900 text-neutral-400 font-mono">
+                    <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-neutral-900 text-neutral-400 font-mono">
                       {bots.length}
                     </span>
                   </button>
 
                   <button
                     onClick={() => setActiveTab('tasks')}
-                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-medium transition-all ${
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                       activeTab === 'tasks'
-                        ? 'bg-neutral-800 text-white shadow-md'
+                        ? 'bg-neutral-800 text-white shadow-sm'
                         : 'text-neutral-400 hover:bg-neutral-900 hover:text-neutral-200'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <FolderSync className="w-4 h-4 text-amber-400" />
-                      <span>Background Tasks</span>
+                    <div className="flex items-center gap-2.5">
+                      <FolderSync className="w-3.5 h-3.5 text-amber-400" />
+                      <span>{t.backgroundTasks}</span>
                     </div>
                     {pendingDiffTask && (
                       <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
@@ -329,33 +386,33 @@ export function App() {
                 </div>
 
                 {/* Quick Add Bot Button */}
-                <div className="pt-2">
+                <div className="pt-1">
                   <button
                     onClick={() => setIsCreateModalOpen(true)}
-                    className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl bg-neutral-800/80 hover:bg-neutral-700/80 border border-neutral-700/60 text-xs font-semibold text-neutral-200 transition-all hover:scale-102"
+                    className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-neutral-800/80 hover:bg-neutral-700/80 border border-neutral-700/60 text-xs font-semibold text-neutral-200 transition-all hover:scale-102"
                   >
-                    <Plus className="w-4 h-4 text-emerald-400" />
-                    Create Specialist Bot
+                    <Plus className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="truncate">{t.createSpecialist}</span>
                   </button>
                 </div>
               </div>
 
               {/* Bottom Actions */}
-              <div className="space-y-2 pt-4 border-t border-neutral-800/80">
+              <div className="space-y-1.5 pt-3 border-t border-neutral-800/80">
                 <button
                   onClick={() => setIsSettingsOpen(true)}
-                  className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-neutral-400 hover:text-neutral-100 hover:bg-neutral-900 transition-colors"
+                  className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-neutral-400 hover:text-neutral-100 hover:bg-neutral-900 transition-colors"
                 >
-                  <Settings className="w-4 h-4" />
-                  <span>Settings & API Keys</span>
+                  <Settings className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="truncate">{t.settingsAndKeys}</span>
                 </button>
 
                 <button
                   onClick={() => setIsCenterExpanded(false)}
-                  className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-neutral-500 hover:text-neutral-300 transition-colors"
+                  className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[11px] text-neutral-500 hover:text-neutral-300 transition-colors"
                 >
-                  <Minimize2 className="w-4 h-4" />
-                  <span>Minimize to Pill</span>
+                  <Minimize2 className="w-3.5 h-3.5" />
+                  <span className="truncate">{t.minimizeToPill}</span>
                 </button>
               </div>
             </div>
@@ -373,6 +430,8 @@ export function App() {
                   isVoiceActive={isVoiceActive}
                   onOpenDiffModal={(task) => setSelectedDiffTask(task)}
                   pendingTask={pendingDiffTask}
+                  language={language}
+                  smoothMode={smoothMode}
                 />
               )}
 
@@ -396,6 +455,8 @@ export function App() {
                     );
                   }}
                   onTriggerBotRun={handleTriggerBotRun}
+                  language={language}
+                  smoothMode={smoothMode}
                 />
               )}
 
@@ -406,6 +467,7 @@ export function App() {
                   onClearDoneTasks={() => {
                     setTasks((prev) => prev.filter((t) => t.status !== 'done'));
                   }}
+                  language={language}
                 />
               )}
             </div>
@@ -423,6 +485,8 @@ export function App() {
           setActiveBot(newBot);
           setActiveTab('chat');
         }}
+        language={language}
+        smoothMode={smoothMode}
       />
 
       <DiffModal
@@ -431,11 +495,19 @@ export function App() {
         onClose={() => setSelectedDiffTask(null)}
         onApprove={handleApproveDiff}
         onReject={handleRejectDiff}
+        language={language}
       />
 
       <SettingsModal
         isOpen={isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
+        language={language}
+        onSelectLanguage={setLanguage}
+        theme={theme}
+        onSelectTheme={setTheme}
+        smoothMode={smoothMode}
+        onToggleSmoothMode={() => setSmoothMode(!smoothMode)}
+        onClearHistory={() => setTasks([])}
       />
 
     </div>
