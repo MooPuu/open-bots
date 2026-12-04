@@ -1,7 +1,28 @@
-# Open Bots — Ambient Always-On AI Companion & Fleet (`v1.3.0`)
+<div align="center">
+
+<img alt="Open Bots" src="openbotslogo.svg" width="140" />
+
+# Open Bots
+
+**Ambient Always-On AI Companion, Autonomous Bot Fleet & Local HuggingFace Model Runner**
+
+[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11%20(x64)-0078D6?logo=windows&logoColor=white)](https://github.com/MooPuu/open-bots/releases/tag/v1.3.0)
+[![Official Website](https://img.shields.io/badge/Website-moopuu.github.io%2Fopen--bots-10b981?logo=googlechrome&logoColor=white)](https://moopuu.github.io/open-bots/)
+[![Framework: Tauri v2](https://img.shields.io/badge/Framework-Tauri%20v2%20%2B%20Rust-FFC131?logo=tauri&logoColor=black)](https://v2.tauri.app)
+[![Frontend: React + TypeScript](https://img.shields.io/badge/Frontend-React%2019%20%2B%20TypeScript-3178C6?logo=react&logoColor=white)](https://react.dev)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Version: 1.3.0](https://img.shields.io/badge/Release-v1.3.0-success.svg)](https://github.com/MooPuu/open-bots/releases/tag/v1.3.0)
+
+<p>
+  <a href="https://github.com/MooPuu/open-bots/releases/download/v1.3.0/Open.Bots.Portable.exe"><strong>Download Portable (.exe)</strong></a> •
+  <a href="https://github.com/MooPuu/open-bots/releases/download/v1.3.0/Open.Bots_Setup_x64.exe"><strong>Download Setup (.exe)</strong></a> •
+  <a href="https://github.com/MooPuu/open-bots/releases/download/v1.3.0/Open.Bots_Setup_x64.msi"><strong>Download MSI (.msi)</strong></a>
+</p>
 
 > **100% Free & Open-Source (MIT) Ambient Desktop AI Assistant & Local Model Runner**  
 > Refractive Liquid Glass UI • Expressive 6-DOF reactive vector bot faces • Standalone Transparent Floating Island • HuggingFace Local Models Library with Hardware Rig Profiling • Autonomous Loops • Safe Human-in-the-Loop Diff Sandbox.
+
+</div>
 
 ---
 

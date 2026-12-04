@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Bots — Ambient Always-On AI Companion &amp; Fleet</title>
+  <meta name="description" content="100% Free &amp; Open-Source Ambient Desktop AI Assistant, Transparent Floating Island, Autonomous Bot Fleet &amp; Local HuggingFace Model Runner with Liquid Glass UI." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --glass-surface: rgba(18, 22, 30, 0.68);
+      --glass-pill: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.14);
+      --specular: rgba(255, 255, 255, 0.24);
+      --text: #f5f8ff;
+      --muted: #9aa8c3;
+      --emerald: #00ffa3;
+      --cyan: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 480px; height: 480px;
+      top: -120px; left: -100px;
+      background: rgba(0, 255, 163, 0.16);
+    }
+
+    .orb-2 {
+      width: 420px; height: 420px;
+      top: 18%; right: -110px;
+      background: rgba(56, 189, 248, 0.15);
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 400px; height: 400px;
+      bottom: -140px; left: 32%;
+      background: rgba(139, 92, 246, 0.14);
+      animation-delay: -11s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(28px, 22px, 0) scale(1.08); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    .glass-card {
+      background: var(--glass-surface);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px -14px rgba(0, 0, 0, 0.7), inset 0 1px 0 var(--specular);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-radius: 9999px;
+      margin-bottom: 36px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img { width: 28px; height: 28px; }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: rgba(0, 255, 163, 0.12);
+      border: 1px solid rgba(0, 255, 163, 0.3);
+      color: var(--emerald);
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 52px 32px;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .hero img.logo {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 12px 28px rgba(0, 255, 163, 0.25));
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 14px 0 14px;
+    }
+
+    .hero p.lead {
+      max-width: 700px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #05110c;
+      box-shadow: 0 10px 30px -8px rgba(0, 255, 163, 0.55);
+    }
+
+    .btn-glass {
+      background: var(--glass-pill);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--specular);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .feature {
+      padding: 24px;
+    }
+
+    .feature h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding-top: 12px;
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+    <nav class="glass-card nav">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="Open Bots Logo" />
+        <span>Open Bots</span>
+      </div>
+      <div class="actions">
+        <a class="pill-badge" href="https://github.com/MooPuu/open-bots/releases/tag/v1.3.0">v1.3.0 • MIT</a>
+        <a class="btn btn-glass" style="padding: 7px 14px; font-size: 12.5px;" href="https://github.com/MooPuu/open-bots">GitHub</a>
+      </div>
+    </nav>
+
+    <section class="glass-card hero">
+      <img class="logo" src="assets/logo.svg" alt="Open Bots" />
+      <div><span class="pill-badge">Windows 10/11 (x64) • Tauri v2 + React 19</span></div>
+      <h1>Ambient Always-On AI Companion &amp; Local Model Fleet</h1>
+      <p class="lead">
+        100% free &amp; open-source desktop AI studio featuring ExodeUI Liquid Glass, expressive 6-DOF eye-tracking vector faces,
+        a standalone transparent Floating Island, and a direct HuggingFace GGUF Models Library with hardware rig profiling.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/MooPuu/open-bots/releases/download/v1.3.0/Open.Bots.Portable.exe">Download Portable (.exe)</a>
+        <a class="btn btn-glass" href="https://github.com/MooPuu/open-bots/releases/download/v1.3.0/Open.Bots_Setup_x64.exe">Windows Setup (.exe)</a>
+        <a class="btn btn-glass" href="https://github.com/MooPuu/open-bots/releases/download/v1.3.0/Open.Bots_Setup_x64.msi">MSI Installer (.msi)</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="glass-card feature">
+        <h3>✨ ExodeUI Liquid Glass</h3>
+        <p>Refractive translucent panels, specular rim highlights, stadium capsule bars, glossy sliders, and 6 built-in themes with English &amp; Arabic RTL support.</p>
+      </article>
+      <article class="glass-card feature">
+        <h3>🏝️ Transparent Floating Island</h3>
+        <p>Detached always-on-top desktop pill with Win32 global cursor eye-tracking, toggleable transparency (15%–85%), push-to-talk voice, and customizable shortcuts.</p>
+      </article>
+      <article class="glass-card feature">
+        <h3>🧠 HuggingFace Models &amp; Rig Fit</h3>
+        <p>Download Qwen 3.5 (1B–9B), Gemma 3, Spark, Inkling, and Llama 3.2 weights or paste any HF repo URL with live GPU VRAM, RAM &amp; disk compatibility verdicts.</p>
+      </article>
+      <article class="glass-card feature">
+        <h3>🤖 5-Step Bot Architect</h3>
+        <p>Build custom specialist bots with 5 animated 6-DOF vector faces, 50 task presets, autonomous continuous loops, and a zero-data-loss human-in-the-loop diff sandbox.</p>
+      </article>
+      <article class="glass-card feature">
+        <h3>🛡️ Privacy Shield &amp; BYOK</h3>
+        <p>Local PII redaction scrubs API keys, emails, and file paths before prompts leave your machine. Connect local Ollama or 10 cloud providers with your own keys.</p>
+      </article>
+      <article class="glass-card feature">
+        <h3>⚡ Command Palette &amp; Inspector</h3>
+        <p>Press Ctrl+K to jump anywhere, toggle bots, snap screen context, or spawn background loops alongside the live 6-DOF Companion Inspector rail.</p>
+      </article>
+    </section>
+
+    <footer>
+      Open-source under the <a href="https://github.com/MooPuu/open-bots/blob/main/LICENSE">MIT License</a> • Built by <a href="https://github.com/MooPuu">MooPuu</a>
+    </footer>
+  </div>
+</body>
+</html>
