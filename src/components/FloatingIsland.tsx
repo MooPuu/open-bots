@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import type { Bot, BackgroundTask, BotFaceState } from '../types';
-import type { Language } from '../i18n/translations';
+import type { Language, Theme } from '../i18n/translations';
 import { TRANSLATIONS } from '../i18n/translations';
-import { GrokBotFace } from './GrokBotFace';
+import { BotFace } from './BotFace';
 import { 
   Mic, 
   Camera, 
@@ -27,6 +27,12 @@ interface FloatingIslandProps {
   isVoiceActive: boolean;
   language?: Language;
   smoothMode?: boolean;
+  theme?: Theme;
+  transparent?: boolean;
+  glassOpacity?: number;
+  showRunningCount?: boolean;
+  eyeTrackingEnabled?: boolean;
+  expandShortcutLabel?: string;
 }
 
 export const FloatingIsland: React.FC<FloatingIslandProps> = ({
@@ -42,6 +48,12 @@ export const FloatingIsland: React.FC<FloatingIslandProps> = ({
   isVoiceActive,
   language = 'en',
   smoothMode = true,
+  theme = 'dark',
+  transparent = false,
+  glassOpacity = 35,
+  showRunningCount = true,
+  eyeTrackingEnabled = true,
+  expandShortcutLabel,
 }) => {
   const t = TRANSLATIONS[language];
   const pendingApprovalTask = tasks.find((t) => t.status === 'needs-approval');
@@ -93,12 +105,9 @@ export const FloatingIsland: React.FC<FloatingIslandProps> = ({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Pointer Drag Handlers
+  // Pointer Drag Handlers (ONLY on the dots handle)
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    // Don't drag if clicking buttons or dropdown
-    if ((e.target as HTMLElement).closest('button, input, select, [role="button"]')) {
-      return;
-    }
+    if (e.button !== 0) return;
     setIsDragging(true);
     dragOffsetRef.current = {
       x: e.clientX - pos.x,
@@ -124,25 +133,47 @@ export const FloatingIsland: React.FC<FloatingIslandProps> = ({
     }
   };
 
+  const pillSurfaceStyle: React.CSSProperties = transparent
+    ? {
+        backgroundColor:
+          theme === 'light'
+            ? `rgba(255, 255, 255, ${glassOpacity / 100})`
+            : `rgba(12, 16, 24, ${glassOpacity / 100})`,
+        backdropFilter: 'blur(24px) saturate(185%)',
+        WebkitBackdropFilter: 'blur(24px) saturate(185%)',
+        boxShadow:
+          'inset 0 1.5px 0 rgba(255,255,255,0.38), inset 0 -1px 0 rgba(0,0,0,0.28), 0 18px 40px -10px rgba(0,0,0,0.55)',
+      }
+    : {
+        backgroundColor: 'var(--theme-pill-bg)',
+      };
+
   return (
     <div
       style={{ left: `${pos.x}px`, top: `${pos.y}px` }}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      className={`fixed z-50 select-none touch-none transition-shadow ${
-        isDragging ? 'cursor-grabbing scale-102 opacity-95 shadow-2xl' : 'cursor-grab'
+      className={`fixed z-50 select-none transition-shadow ${
+        isDragging ? 'scale-102 opacity-95 shadow-2xl' : ''
       }`}
     >
-      {/* Dynamic Draggable Island Container with Full Theme Support */}
-      <div className="flex items-center gap-2 px-2.5 py-1.5 bg-theme-pill backdrop-blur-xl border border-theme rounded-full shadow-theme hover:border-theme-hover transition-all">
+      {/* Dynamic Draggable Liquid Glass Island Capsule */}
+      <div
+        style={pillSurfaceStyle}
+        className={`flex items-center gap-2 px-3 py-1.5 liquid-glass-pill transition-all ${
+          transparent
+            ? 'border-white/30 hover:border-emerald-400/60'
+            : 'border-theme hover:border-theme-hover'
+        }`}
+      >
         
-        {/* Drag Handle Grip */}
+        {/* Drag Handle Grip (ONLY these dots drag the island as requested in blue square) */}
         <div
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
           title="Drag anywhere on your screen"
-          className="text-theme-muted hover:text-theme-primary px-0.5 cursor-grab active:cursor-grabbing"
+          className="flex items-center justify-center p-1.5 -ml-1 text-theme-muted hover:text-emerald-400 hover:bg-emerald-500/20 active:bg-emerald-500/30 rounded-lg cursor-grab active:cursor-grabbing transition-all select-none touch-none group"
         >
-          <GripVertical className="w-3.5 h-3.5" />
+          <GripVertical className="w-3.5 h-3.5 pointer-events-none group-hover:scale-110 group-active:scale-95 transition-transform" />
         </div>
 
         {/* Bot Selector Pill with Click-to-Open Dropdown */}
@@ -153,12 +184,14 @@ export const FloatingIsland: React.FC<FloatingIslandProps> = ({
             className="flex items-center gap-2 pr-1.5 text-left rounded-full hover:bg-theme-elevated/80 p-0.5 transition-colors focus:outline-none"
             title="Click to switch bot"
           >
-            <GrokBotFace
+            <BotFace
               state={pendingApprovalTask ? 'alert' : isVoiceActive ? 'speaking' : faceState}
+              modelDesign={activeBot.modelDesign || 'model-1'}
               style={activeBot.faceStyle}
               accentColor={activeBot.accentColor}
               size="sm"
               smoothMode={smoothMode}
+              interactive={eyeTrackingEnabled}
             />
             <div className="flex flex-col">
               <span className="text-[11px] font-semibold text-theme-primary leading-tight flex items-center gap-1.5">
@@ -227,23 +260,23 @@ export const FloatingIsland: React.FC<FloatingIslandProps> = ({
         )}
 
         {/* Running Tasks Badge */}
-        {!pendingApprovalTask && runningTasks.length > 0 && (
+        {!pendingApprovalTask && showRunningCount && runningTasks.length > 0 && (
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs">
             <Cpu className="w-3.5 h-3.5 animate-spin" />
             <span className="text-[11px]">{runningTasks.length} {t.tasksRunning}</span>
           </div>
         )}
 
-        {/* Quick Ambient Action Buttons */}
-        <div className="flex items-center gap-1">
+        {/* Quick Ambient Action Buttons (ExodeUI Round + Capsule Glass) */}
+        <div className="flex items-center gap-1.5">
           {/* Push to talk voice */}
           <button
             onClick={onToggleVoice}
             title={isVoiceActive ? t.voiceListening : t.pushToTalk}
-            className={`p-1.5 rounded-full transition-all ${
+            className={`w-7 h-7 flex items-center justify-center rounded-full transition-all cursor-pointer ${
               isVoiceActive
-                ? 'bg-red-500/20 text-red-400 border border-red-500/40 animate-pulse'
-                : 'text-theme-muted hover:text-theme-primary hover:bg-theme-elevated'
+                ? 'bg-red-500/25 text-red-400 border border-red-400/50 animate-pulse'
+                : 'liquid-glass-circle text-theme-secondary hover:text-theme-primary'
             }`}
           >
             <Mic className="w-3.5 h-3.5" />
@@ -253,7 +286,7 @@ export const FloatingIsland: React.FC<FloatingIslandProps> = ({
           <button
             onClick={onTriggerScreenSnap}
             title={t.snapScreen}
-            className="p-1.5 text-theme-muted hover:text-theme-primary hover:bg-theme-elevated rounded-full transition-colors"
+            className="w-7 h-7 flex items-center justify-center liquid-glass-circle text-theme-secondary hover:text-theme-primary transition-all cursor-pointer"
           >
             <Camera className="w-3.5 h-3.5" />
           </button>
@@ -262,10 +295,10 @@ export const FloatingIsland: React.FC<FloatingIslandProps> = ({
           <button
             onClick={onOpenCenter}
             title={t.expandCommand}
-            className="flex items-center gap-1 pl-2 pr-2.5 py-1 bg-theme-elevated hover:bg-theme-input text-theme-primary text-xs rounded-full border border-theme transition-colors font-medium ml-1 shadow-sm"
+            className="flex items-center gap-1 pl-2.5 pr-3 py-1 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-theme-primary text-xs rounded-full transition-all font-semibold ml-0.5 cursor-pointer"
           >
             <Maximize2 className="w-3 h-3 text-emerald-400" />
-            <span className="text-[10px] font-mono text-theme-muted">{t.altSpace}</span>
+            <span className="text-[10px] font-mono text-theme-primary">{expandShortcutLabel || t.altSpace}</span>
           </button>
         </div>
 

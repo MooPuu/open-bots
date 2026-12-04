@@ -1,5 +1,11 @@
 export type Language = 'en' | 'ar';
-export type Theme = 'dark' | 'light' | 'neon-green';
+export type Theme =
+  | 'dark'
+  | 'light'
+  | 'neon-green'
+  | 'midnight-ocean'
+  | 'cyber-amethyst'
+  | 'solar-amber';
 
 export interface Translations {
   appName: string;
@@ -82,6 +88,26 @@ export interface Translations {
   tabPrivacy: string;
   tabThemeLang: string;
   tabMonetization: string;
+  tabAbout: string;
+  aboutTitle: string;
+  aboutDescription: string;
+  checkForUpdates: string;
+  checkingUpdates: string;
+  upToDate: string;
+  updateFound: string;
+  releaseChannel: string;
+  stableChannel: string;
+  nightlyChannel: string;
+  githubNotice: string;
+  modelDesignSelect: string;
+  modelDesignDesc: string;
+  continuousLoop: string;
+  continuousLoopDesc: string;
+  loopInterval: string;
+  loopCondition: string;
+  iterationsCompleted: string;
+  pauseLoop: string;
+  resumeLoop: string;
   easyModeTitle: string;
   easyModeDesc: string;
   systemTrayHotkey: string;
@@ -111,12 +137,21 @@ export interface Translations {
   diffApprovedMessage: string;
   diffRejectedMessage: string;
   screenAnalyzed: string;
+  userGuideTour: string;
+  takeTour: string;
+  tourStepOf: string;
+  tourNext: string;
+  tourPrev: string;
+  tourFinish: string;
+  tourClose: string;
+  tourSkip: string;
+  quickReferenceDocs: string;
 }
 
 export const TRANSLATIONS: Record<Language, Translations> = {
   en: {
     appName: 'Open Bots',
-    appSubtitle: 'FOSS Ambient Suite',
+    appSubtitle: '',
     pillRunning: 'Running',
     pillCompanion: 'Omni Companion',
     diffApprovalRequired: 'Diff Approval',
@@ -195,6 +230,26 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     tabModels: 'AI Brains & Keys',
     tabPrivacy: 'Privacy Shield',
     tabMonetization: 'FOSS & Revenue',
+    tabAbout: 'About & Updates',
+    aboutTitle: 'About Open Bots',
+    aboutDescription: 'Open Bots is a 100% Free and Open-Source Software (FOSS) ambient desktop AI companion and autonomous background bot fleet. Designed with zero cloud lock-in, private local-first reasoning, expressive animated faces, and safe diff sandbox execution.',
+    checkForUpdates: 'Check for Updates (GitHub)',
+    checkingUpdates: 'Checking GitHub releases...',
+    upToDate: 'Open Bots is up to date (v1.2.0)',
+    updateFound: 'New Update Available on GitHub!',
+    releaseChannel: 'Update Release Channel',
+    stableChannel: 'Stable Releases (Recommended)',
+    nightlyChannel: 'Nightly / Edge Pre-releases',
+    githubNotice: 'OTA update checks query the public GitHub repository releases when published.',
+    modelDesignSelect: 'Face Vector Model',
+    modelDesignDesc: 'Choose from 5 vector bot architectures (ends with 1 is default)',
+    continuousLoop: 'Continuous Loop',
+    continuousLoopDesc: 'Runs in a repeating cycle with custom interval and exit condition',
+    loopInterval: 'Loop Interval',
+    loopCondition: 'Stop / Exit Condition',
+    iterationsCompleted: 'Iterations',
+    pauseLoop: 'Pause Loop',
+    resumeLoop: 'Resume Loop',
     easyModeTitle: 'Newbie-Friendly "Easy Mode"',
     easyModeDesc: 'Hides raw tokens and complex sliders. Keeps UI ultra-clean and intuitive.',
     systemTrayHotkey: 'System Tray & Ambient Hotkey',
@@ -224,10 +279,19 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     diffApprovedMessage: 'Approved! Files organized safely. Rollback point saved.',
     diffRejectedMessage: 'Action rejected by user. No files were modified.',
     screenAnalyzed: 'Screen snapshot captured! Analyzed active window context.',
+    userGuideTour: 'User Guide & Tour',
+    takeTour: 'Start Interactive Tour',
+    tourStepOf: 'Step',
+    tourNext: 'Next',
+    tourPrev: 'Previous',
+    tourFinish: 'Get Started',
+    tourClose: 'Close',
+    tourSkip: 'Skip Tour',
+    quickReferenceDocs: 'Quick Reference & Shortcuts',
   },
   ar: {
     appName: 'أوبن بوتس (Open Bots)',
-    appSubtitle: 'مساعد الذكاء الاصطناعي مفتوح المصدر',
+    appSubtitle: '',
     pillRunning: 'يعمل',
     pillCompanion: 'المساعد الشامل',
     diffApprovalRequired: 'موافقة على التعديل',
@@ -306,6 +370,26 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     tabModels: 'المفاتيح والنماذج',
     tabPrivacy: 'درع الخصوصية',
     tabMonetization: 'المصدر المفتوح والعوائد',
+    tabAbout: 'عن التطبيق والتحديثات',
+    aboutTitle: 'عن تطبيق Open Bots',
+    aboutDescription: 'تطبيق Open Bots هو منصة مجانية ومفتوحة المصدر بالكامل (FOSS) توفر مرافق ذكاء اصطناعي تفاعلي على سطح المكتب وأسطول بوتات خلفية مستقلة، بدون اشتراكات أو قفل سحابي، مع واجهات معبرة متحركة وتنفيذ آمن للفروقات.',
+    checkForUpdates: 'التحقق من التحديثات (GitHub)',
+    checkingUpdates: 'جارٍ التحقق من إصدارات GitHub...',
+    upToDate: 'تطبيق Open Bots محدث إلى أحدث إصدار (v1.2.0)',
+    updateFound: 'يوجد تحديث جديد متاح على GitHub!',
+    releaseChannel: 'قناة التحديثات',
+    stableChannel: 'الإصدارات المستقرة (موصى بها)',
+    nightlyChannel: 'إصدارات التطوير التجريبية (Nightly)',
+    githubNotice: 'يتم فحص التحديثات المباشرة عبر مستودع GitHub الرسمي عند نشره.',
+    modelDesignSelect: 'نموذج الوجه المتجهي',
+    modelDesignDesc: 'اختر من بين 5 نماذج بوت متجهية (النموذج 1 هو الافتراضي)',
+    continuousLoop: 'تكرار مستمر',
+    continuousLoopDesc: 'يعمل في حلقة تكرارية مستمرة بفواصل زمنية وشروط خروج محددة',
+    loopInterval: 'فاصل التكرار الزمني',
+    loopCondition: 'شرط التوقف / الخروج',
+    iterationsCompleted: 'الدورات المنجزة',
+    pauseLoop: 'إيقاف التكرار مؤقتاً',
+    resumeLoop: 'استئناف التكرار',
     easyModeTitle: 'الوضع السهل للمبتدئين',
     easyModeDesc: 'يخفي المؤشرات التقنية المعقدة ويحافظ على واجهة بسيطة وواضحة.',
     systemTrayHotkey: 'أيقونة النظام والاختصار السريع',
@@ -335,5 +419,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     diffApprovedMessage: 'تمت الموافقة بنجاح! تم تنظيم الملفات بأمان وحفظ نقطة استرجاع.',
     diffRejectedMessage: 'تم رفض الإجراء. لم يتم تعديل أي ملف في جهازك.',
     screenAnalyzed: 'تم التقاط الشاشة وتحليل النافذة النشطة بنجاح!',
+    userGuideTour: 'دليل الاستخدام والجولة التفاعلية',
+    takeTour: 'بدء الجولة التفاعلية',
+    tourStepOf: 'خطوة',
+    tourNext: 'التالي',
+    tourPrev: 'السابق',
+    tourFinish: 'ابدأ الاستخدام',
+    tourClose: 'إغلاق',
+    tourSkip: 'تخطي الجولة',
+    quickReferenceDocs: 'دليل المرجع السريع والاختصارات',
   },
 };

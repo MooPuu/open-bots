@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Open Bots",
-  "version": "0.1.0",
-  "identifier": "com.openbots.app",
+  "version": "1.3.0",
+  "identifier": "com.openbots.desktop",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5173",
@@ -12,6 +12,7 @@
   "app": {
     "windows": [
       {
+        "label": "main",
         "title": "Open Bots",
         "width": 1100,
         "height": 760,
@@ -19,6 +20,21 @@
         "fullscreen": false,
         "transparent": false,
         "decorations": true
+      },
+      {
+        "label": "island",
+        "title": "Open Bots Island",
+        "url": "index.html#island",
+        "width": 520,
+        "height": 76,
+        "resizable": false,
+        "fullscreen": false,
+        "transparent": true,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "visible": false,
+        "skipTaskbar": true,
+        "shadow": false
       }
     ],
     "security": {
