@@ -26,6 +26,33 @@
 
 ---
 
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/screenshots/chat-studio.png" alt="Open Bots Liquid Glass Chat Studio" />
+      <p align="center"><strong>Active Bot Chat Studio &amp; 6-DOF Companion Inspector</strong></p>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/screenshots/bot-fleet.png" alt="Open Bots Specialist Bot Fleet" />
+      <p align="center"><strong>Specialist Bot Fleet &amp; Telemetry</strong></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/screenshots/models-library.png" alt="Open Bots HuggingFace AI Models Library" />
+      <p align="center"><strong>HuggingFace AI Models Library &amp; Rig Fit</strong></p>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/screenshots/background-tasks.png" alt="Open Bots Background Tasks &amp; Loops" />
+      <p align="center"><strong>Background Agent Tasks &amp; Continuous Loops</strong></p>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Key Features
 
 ### 1. Liquid Glass Ambient Fleet Studio (`App Studio`)

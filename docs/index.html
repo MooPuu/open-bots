@@ -207,6 +207,44 @@
       font-size: 13.5px;
     }
 
+    .gallery-section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 18px;
+    }
+
+    .shot-card {
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .shot-card img {
+      width: 100%;
+      display: block;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .shot-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -279,6 +317,28 @@
         <h3>⚡ Command Palette &amp; Inspector</h3>
         <p>Press Ctrl+K to jump anywhere, toggle bots, snap screen context, or spawn background loops alongside the live 6-DOF Companion Inspector rail.</p>
       </article>
+    </section>
+
+    <section class="gallery-section">
+      <h2 class="section-title">Studio &amp; Fleet Preview</h2>
+      <div class="gallery-grid">
+        <figure class="glass-card shot-card">
+          <img src="assets/screenshots/chat-studio.png" alt="Active Bot Chat Studio and 6-DOF Companion Inspector" loading="lazy" />
+          <figcaption class="shot-caption">Active Bot Chat Studio &amp; 6-DOF Companion Inspector</figcaption>
+        </figure>
+        <figure class="glass-card shot-card">
+          <img src="assets/screenshots/bot-fleet.png" alt="Specialist Bot Fleet and Telemetry" loading="lazy" />
+          <figcaption class="shot-caption">Specialist Bot Fleet &amp; Telemetry</figcaption>
+        </figure>
+        <figure class="glass-card shot-card">
+          <img src="assets/screenshots/models-library.png" alt="HuggingFace AI Models Library and Rig Fit" loading="lazy" />
+          <figcaption class="shot-caption">HuggingFace AI Models Library &amp; Rig Fit</figcaption>
+        </figure>
+        <figure class="glass-card shot-card">
+          <img src="assets/screenshots/background-tasks.png" alt="Background Agent Tasks and Continuous Loops" loading="lazy" />
+          <figcaption class="shot-caption">Background Agent Tasks &amp; Continuous Loops</figcaption>
+        </figure>
+      </div>
     </section>
 
     <footer>
