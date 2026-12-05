@@ -256,7 +256,7 @@ export const ChatConsole: React.FC<ChatConsoleProps> = ({
             className={`w-8 h-8 liquid-glass-circle cursor-pointer ${
               isSearchOpen
                 ? 'liquid-glass-active-pill text-emerald-400'
-                : 'text-theme-muted hover:text-theme-primary'
+                : 'text-theme-secondary hover:text-theme-primary'
             }`}
           >
             <Search className="w-3.5 h-3.5" />
@@ -370,7 +370,7 @@ export const ChatConsole: React.FC<ChatConsoleProps> = ({
               type="button"
               onClick={onClearThread}
               title={isAr ? 'بدء محادثة نظيفة' : 'Reset conversation thread'}
-              className="w-8 h-8 liquid-glass-circle text-theme-muted hover:text-rose-400 cursor-pointer hidden sm:inline-flex"
+              className="w-8 h-8 liquid-glass-circle text-theme-secondary hover:text-rose-400 cursor-pointer hidden sm:inline-flex"
             >
               <Trash2 className="w-3.5 h-3.5" />
             </button>
@@ -384,7 +384,7 @@ export const ChatConsole: React.FC<ChatConsoleProps> = ({
             className={`hidden lg:inline-flex w-8 h-8 liquid-glass-circle cursor-pointer ${
               showInspector
                 ? 'liquid-glass-active-pill text-emerald-400'
-                : 'text-theme-muted hover:text-theme-primary'
+                : 'text-theme-secondary hover:text-theme-primary'
             }`}
           >
             {showInspector ? <PanelRightClose className="w-3.5 h-3.5" /> : <PanelRightOpen className="w-3.5 h-3.5" />}
@@ -629,16 +629,16 @@ export const ChatConsole: React.FC<ChatConsoleProps> = ({
 
             {/* Pending Approval Diff Notification Banner */}
             {pendingTask && (
-              <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/35 flex flex-wrap items-center justify-between gap-3 shadow-md">
+              <div className="p-4 rounded-3xl liquid-glass-surface !border-amber-500/40 !bg-amber-500/10 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 shrink-0">
+                  <div className="w-9 h-9 liquid-glass-circle !border-amber-500/35 !bg-amber-500/20 text-amber-400">
                     <ShieldAlert className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <h4 className="text-xs font-bold text-amber-300 truncate">{pendingTask.title}</h4>
                       {pendingTask.diffData && (
-                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 font-mono">
+                        <span className="text-[9px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-mono border border-amber-500/30">
                           +{pendingTask.diffData.additions} staged
                         </span>
                       )}
@@ -649,7 +649,7 @@ export const ChatConsole: React.FC<ChatConsoleProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenDiffModal(pendingTask)}
-                  className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs transition-all shrink-0 shadow-sm cursor-pointer"
+                  className="px-4 py-1.5 rounded-full bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs transition-all shrink-0 shadow-sm cursor-pointer"
                 >
                   {t.reviewDiff}
                 </button>
@@ -713,7 +713,7 @@ export const ChatConsole: React.FC<ChatConsoleProps> = ({
                   type="button"
                   onClick={onTriggerScreenSnap}
                   title={t.snapScreen}
-                  className="w-8 h-8 liquid-glass-circle text-theme-muted hover:text-emerald-400 cursor-pointer"
+                  className="w-8 h-8 liquid-glass-circle text-theme-secondary hover:text-emerald-400 cursor-pointer"
                 >
                   <Camera className="w-4 h-4" />
                 </button>
@@ -721,7 +721,7 @@ export const ChatConsole: React.FC<ChatConsoleProps> = ({
                   type="button"
                   onClick={handlePasteClipboard}
                   title={isAr ? 'إدراج نص من الحافظة' : 'Attach Clipboard Context'}
-                  className="w-8 h-8 liquid-glass-circle text-theme-muted hover:text-cyan-400 cursor-pointer hidden sm:inline-flex"
+                  className="w-8 h-8 liquid-glass-circle text-theme-secondary hover:text-cyan-400 cursor-pointer hidden sm:inline-flex"
                 >
                   <ClipboardPaste className="w-4 h-4" />
                 </button>
@@ -755,7 +755,7 @@ export const ChatConsole: React.FC<ChatConsoleProps> = ({
                   className={`w-8 h-8 liquid-glass-circle cursor-pointer ${
                     isVoiceActive
                       ? 'bg-rose-500/20 text-rose-400 border-rose-500/40 animate-pulse'
-                      : 'text-theme-muted hover:text-theme-primary'
+                      : 'text-theme-secondary hover:text-theme-primary'
                   }`}
                 >
                   <Mic className="w-4 h-4" />
@@ -840,7 +840,7 @@ export const ChatConsole: React.FC<ChatConsoleProps> = ({
                   <button
                     type="button"
                     onClick={onTriggerBotRun}
-                    className="w-full flex items-center justify-between px-3.5 py-2 rounded-full liquid-glass-active-pill text-emerald-400 text-xs font-semibold transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between px-3.5 py-2 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-semibold transition-colors cursor-pointer"
                   >
                     <span>{isAr ? 'تشغيل مهمة فورية' : 'Run Specialist Job'}</span>
                     <Play className="w-3.5 h-3.5 fill-current" />

@@ -888,7 +888,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setIsGuideOpen(true)}
-                className="flex-1 flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs text-cyan-400 hover:text-cyan-300 bg-theme-surface/60 hover:bg-cyan-500/10 border border-theme transition-colors cursor-pointer min-w-0"
+                className="flex-1 flex items-center gap-2 px-3 py-1.5 liquid-glass-pill text-xs text-cyan-400 hover:text-cyan-300 transition-colors cursor-pointer min-w-0"
               >
                 <BookOpen className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">{t.userGuideTour}</span>
@@ -898,7 +898,7 @@ export function App() {
                 type="button"
                 onClick={handleCycleTheme}
                 title={`Cycle Theme (Current: ${theme})`}
-                className="p-1.5 rounded-xl bg-theme-surface/60 hover:bg-theme-surface border border-theme text-theme-muted hover:text-emerald-400 transition-colors cursor-pointer shrink-0"
+                className="w-8 h-8 liquid-glass-circle text-theme-secondary hover:text-emerald-400 cursor-pointer"
               >
                 <Palette className="w-3.5 h-3.5" />
               </button>
@@ -908,7 +908,7 @@ export function App() {
               type="button"
               onClick={() => setIsGuideOpen(true)}
               title={t.userGuideTour}
-              className="w-full flex items-center justify-center p-2 rounded-xl text-cyan-400 hover:bg-cyan-500/10 transition-colors cursor-pointer"
+              className="w-9 h-9 mx-auto liquid-glass-circle text-cyan-400 cursor-pointer"
             >
               <BookOpen className="w-3.5 h-3.5" />
             </button>
@@ -919,15 +919,15 @@ export function App() {
             onClick={() => setIsSettingsOpen(true)}
             title={`Open Settings & Control Center (${appSettings.hotkeys.openSettings})`}
             className={`group w-full flex items-center ${
-              isSidebarCollapsed ? 'justify-center p-2' : 'justify-between px-2.5 py-2'
-            } rounded-xl text-xs bg-theme-surface/90 hover:bg-theme-surface text-theme-primary border border-theme hover:border-emerald-500/40 transition-all shadow-sm cursor-pointer`}
+              isSidebarCollapsed ? 'w-9 h-9 mx-auto liquid-glass-circle' : 'justify-between px-3.5 py-2 liquid-glass-pill'
+            } text-xs text-theme-primary hover:border-emerald-500/40 transition-all cursor-pointer`}
           >
             <div className="flex items-center gap-2 min-w-0">
               <Settings className="w-3.5 h-3.5 text-emerald-400 group-hover:rotate-90 transition-transform duration-300 shrink-0" />
               {!isSidebarCollapsed && <span className="truncate font-semibold">{t.settingsAndKeys}</span>}
             </div>
             {!isSidebarCollapsed && (
-              <kbd className="text-[9px] px-1.5 py-0.5 rounded bg-theme-input text-theme-muted font-mono border border-theme shrink-0">
+              <kbd className="text-[9px] px-1.5 py-0.5 rounded-full bg-theme-input text-theme-secondary font-mono border border-theme shrink-0">
                 {appSettings.hotkeys.openSettings}
               </kbd>
             )}
